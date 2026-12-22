@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notch grove demo</title>
+<meta name="claude:search" content="An interactive prototype of Notch, a shared journal where each day's entry is cut as a notch on a painted wooden post. Five posts stand in an ink-wash grove; hovering a post draws its notches, and clicking one zooms in to that post with its shared lines laid out beside each notch. Writing a line cuts your own notch and bleeds its watercolour; swipe across to see each person's weeks as tree rings. It looks like a sumi-e painting with watercolour washes, like a growth chart on a doorframe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<filter id="sky" x="-50%" y="-80%" width="200%" height="260%"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="21" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b"/><feDisplacementMap in="b" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="brush" x="-30%" y="-3%" width="160%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".55 .006" numOctaves="3" seed="8" result="g"/><feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 0 0 0 -.82" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13" result="e"/><feDisplacementMap in="s" in2="e" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="bleed" x="-40%" y="-5%" width="180%" height="110%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feDisplacementMap in="b" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+</svg>
+
+<header class="top">
+<span class="brand">Notch</span>
+<span class="room">The Wednesday Grove · 5 of us</span>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button role="tab" id="tab-grove" aria-controls="pane-grove" aria-selected="true">Grove</button>
+<button role="tab" id="tab-rings" aria-controls="pane-rings" aria-selected="false">Rings</button>
+</nav>
+<div class="acts">
+<button class="ghost" id="invite">Invite</button>
+<button class="solid" id="signin">Sign in</button>
+</div>
+</header>
+
+<main class="views" id="views">
+<section class="pane" id="pane-grove" role="tabpanel" aria-labelledby="tab-grove">
+<div class="overview" id="overview">
+<div class="copy">
+<p class="mono" id="dateLine"></p>
+<h1>Today, <em>in our grove.</em></h1>
+<p>Every day leaves a notch on someone’s post. Hover a post to see its notches; click it to step closer. Yours opens today’s page.</p>
+<ul class="sofar" id="sofar" aria-label="Today so far"></ul>
+<div class="skybox">
+<p class="mono">Today’s sky</p>
+<h3 id="skyLine"></h3>
+<div class="chips" id="chips"></div>
+<p class="swipehint">Drag or swipe sideways for Rings.</p>
+</div>
+</div>
+<div class="grove" id="grove"></div>
+</div>
+
+<div class="focus" id="focus"></div>
+</section>
+
+<section class="pane" id="pane-rings" role="tabpanel" aria-labelledby="tab-rings">
+<p class="mono">The last 26 weeks</p>
+<h1>A year, <em>in rings.</em></h1>
+<p class="lead">Turn a post on its side and the notches become rings. Each ring is a week. Colour comes only from days someone shared; pale rings are weeks they kept to themselves. No totals, no streaks, no ranking.</p>
+<div class="ringwrap"><svg id="ringsSvg" viewBox="0 0 1000 370" role="img" aria-label="Five ring discs, one per person, each ring one week"></svg></div>
+<p class="swipehint">Tap a ring to open that week on its post. Drag or swipe back for the Grove.</p>
+</section>
+</main>
+
+<div class="demo">
+<p>Demo controls · Friends and their entries are sample data. Everything you write stays in this browser.</p>
+<button class="ghost" id="nextDay">Next day ›</button>
+<button class="ghost" id="reset">Reset demo</button>
+</div>
+<footer>
+<span><b>Notch</b> — a wall for growing hearts.</span>
+<span>Prototype · online rooms and accounts arrive in the full version</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
